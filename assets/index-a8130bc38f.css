@@ -5,3 +5,46 @@
 /* FIXED15: clear section hierarchy for Receipt, CV and Application editors */
 .ov-section-layout{--section-accent:#315a75}.ov-section-identity{--section-accent:#0c625b}.ov-section-profile{--section-accent:#6d4b91}.ov-section-education{--section-accent:#946b10}.ov-section-experience{--section-accent:#a94e19}.ov-section-skills{--section-accent:#23706a}.ov-section-references{--section-accent:#555e9b}.ov-section-letterhead{--section-accent:#245b8a}.ov-section-recipient{--section-accent:#0c625b}.ov-section-letter{--section-accent:#7b5297}.ov-section-signature{--section-accent:#9b6510}.ov-doc-section>button:first-child span.min-w-0>span:first-child{display:inline-flex!important;align-items:center!important;min-height:30px!important;padding:6px 11px!important;border-radius:9px!important;background:var(--section-accent)!important;color:#fff!important;letter-spacing:.08em!important;box-shadow:0 3px 8px color-mix(in srgb,var(--section-accent) 28%,transparent)!important}
 @font-face{font-family:"Ovateq Times";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/times-compatible/LiberationSerif-Regular.woff2) format("woff2")}@font-face{font-family:"Ovateq Times";font-style:normal;font-weight:700 900;font-display:swap;src:url(../fonts/times-compatible/LiberationSerif-Bold.woff2) format("woff2")}@font-face{font-family:"Ovateq Times";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/times-compatible/LiberationSerif-Italic.woff2) format("woff2")}@font-face{font-family:"Ovateq Times";font-style:italic;font-weight:700 900;font-display:swap;src:url(../fonts/times-compatible/LiberationSerif-BoldItalic.woff2) format("woff2")}@media print{.print-sheet,.print-sheet *,.print-receipt,.print-receipt *{font-family:"Times New Roman","Ovateq Times",Times,serif!important;font-size:14pt!important}}
+
+/* PHASE2Q6 receipt slip layout (paper-book style, one A5-landscape page, 2-up on A4) */
+.rc-lbl{font-size:10px;font-weight:800;color:#94a3b8;white-space:nowrap}
+.rc-brand{display:flex;gap:2mm;align-items:baseline;font-size:10.5px;color:#64748b;white-space:nowrap;overflow:hidden}
+.rc-bname{font-weight:800;font-size:12.5px}
+.rc-bsep{margin-left:1mm}
+.rc-logo{height:9mm;width:9mm;object-fit:contain}
+.rc-top{display:flex;align-items:stretch;gap:6mm;margin:3mm 0 4mm}
+.rc-titlebox{border:1.2px solid #334155;padding:2mm 5mm;font-weight:800;letter-spacing:.12em;font-size:13px;text-transform:uppercase;white-space:nowrap;align-self:center}
+.rc-no{font-family:ui-monospace,SFMono-Regular,monospace;font-weight:700;color:#b45309;font-size:12.5px;white-space:nowrap;align-self:center}
+.rc-dmy{margin-left:auto;display:flex;border:1px solid #94a3b8}
+.rc-dmy>span{display:flex;flex-direction:column;align-items:center;padding:1mm 3mm;border-left:1px solid #94a3b8;font-size:8px;font-weight:700;color:#64748b}
+.rc-dmy>span:first-child{border-left:0}
+.rc-dmy b{font-size:11px;color:#0f172a}
+.rc-row{display:flex;gap:4mm;align-items:baseline;margin:3.2mm 0}
+.rc-fill{flex:1;border-bottom:1px solid #94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:13px;color:#1e293b;padding-bottom:1mm}
+.rc-name{font-size:14px;font-weight:800;color:#0f172a}
+.rc-sub{font-size:10.5px;color:#475569;font-weight:700;margin-left:3mm;white-space:nowrap}
+.rc-sub2{font-size:11px;color:#475569;font-weight:600}
+.rc-words{font-family:"Times New Roman","Ovateq Times",Times,serif;font-style:italic;font-size:12.5px}
+.rc-boxrow{display:flex;gap:4mm;margin:4mm 0 2.5mm}
+.rc-box{border:1.2px solid #334155;padding:2mm 4mm;white-space:nowrap;font-size:11px;font-weight:700;display:flex;gap:2mm;align-items:center;color:#334155}
+.rc-amt{font-size:15px;font-weight:800;color:#0f172a}
+.rc-u{display:inline-block;min-width:24mm;border-bottom:1px solid #94a3b8}
+.rc-thanks{font-size:10px;font-style:italic;color:#64748b;white-space:nowrap;overflow:hidden;margin:1.5mm 0 2.5mm}
+.rc-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm}
+.rc-bal{font-size:11.5px;font-weight:800;color:#334155;white-space:nowrap;display:flex;gap:2mm;align-items:baseline}
+.rc-pif{color:#047857;font-weight:800}
+.rc-sig{width:60mm;text-align:center}
+.rc-sigspace{display:block;height:9mm}
+.rc-sigimg{height:11mm;max-width:60mm;object-fit:contain;object-position:bottom}
+.rc-sigline{border-bottom:1px solid #64748b}
+@media screen{.rc-dup{display:none}}
+@media print{.rc-dup{display:block!important}.rc-pair{page:rcpair}.print-receipt{page:auto!important;width:210mm!important;height:148mm!important;min-height:0!important;overflow:hidden!important;break-inside:avoid!important;box-shadow:none!important;padding:7mm 10mm!important}}
+@page rcpair{size:A4 portrait;margin:0}
+
+/* PHASE2Q6 receipt slip refinements (v3) */
+.rc-fillrow{display:flex;justify-content:space-between;align-items:baseline;gap:6mm;width:100%}
+.rc-right{margin-left:auto;white-space:nowrap}
+.rc-extra{border-bottom:1px solid #94a3b8;height:6.5mm;margin:0 0 3mm}
+.rc-uline{min-width:45mm}
+.rc-logo{margin-right:2mm}
+@media print{.rc-dup{border-top:1.6px dashed #64748b!important;position:relative}.rc-dup::before{content:"\2702";position:absolute;top:-3.4mm;left:10mm;font-size:13px;color:#64748b;background:#fff;padding:0 2mm}}
