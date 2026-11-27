@@ -21,7 +21,7 @@
     <script>
       /* Phase 2F cache repair: clears old app shell/service-worker caches once, without deleting saved documents. */
       ;(function () {
-        var version = 'phase2q6-receiptslip-20261127'
+        var version = 'phase2q8-invoice2up-20261127'
         try {
           if (localStorage.getItem('ovq-cache-repair') === version) return
           localStorage.setItem('ovq-cache-repair', version)
@@ -29,8 +29,8 @@
           if ('caches' in window) jobs.push(caches.keys().then(function (keys) { return Promise.all(keys.map(function (k) { return caches.delete(k) })) }))
           if ('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) { return Promise.all(regs.map(function (r) { return r.unregister() })) }))
           Promise.all(jobs).then(function () {
-            if (location.search.indexOf('cacheRepaired=phase2q6') === -1) {
-              location.replace(location.pathname + '?cacheRepaired=phase2q6' + location.hash)
+            if (location.search.indexOf('cacheRepaired=phase2q8') === -1) {
+              location.replace(location.pathname + '?cacheRepaired=phase2q8' + location.hash)
             }
           }).catch(function () {})
         } catch (e) {}
@@ -62,7 +62,7 @@
     </script>
     <script>
       ;(function () {
-        function boot() { var s = document.createElement('script'); s.type = 'module'; s.crossOrigin = 'true'; s.src = './assets/index-cv-editor-20261102.js?v=phase2q6-receiptslip-20261127'; document.head.appendChild(s) }
+        function boot() { var s = document.createElement('script'); s.type = 'module'; s.crossOrigin = 'true'; s.src = './assets/index-cv-editor-20261102.js?v=phase2q8-invoice2up-20261127'; document.head.appendChild(s) }
         window.__ovqDeviceGuard.restore().then(boot, boot)
         setInterval(function () { window.__ovqDeviceGuard.backup() }, 30000)
         window.addEventListener('pagehide', function () { window.__ovqDeviceGuard.backup() })

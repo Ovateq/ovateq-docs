@@ -48,3 +48,20 @@
 .rc-uline{min-width:45mm}
 .rc-logo{margin-right:2mm}
 @media print{.rc-dup{border-top:1.6px dashed #64748b!important;position:relative}.rc-dup::before{content:"\2702";position:absolute;top:-3.4mm;left:10mm;font-size:13px;color:#64748b;background:#fff;padding:0 2mm}}
+
+/* PHASE2Q7 preview shake fix: reserve scrollbar gutter so fit-scale measurement never oscillates */
+[style*="overscroll-behavior"]{scrollbar-gutter:stable}
+.max-h-\[76vh\],.max-h-\[70vh\]{scrollbar-gutter:stable}
+
+.flex-1.overflow-auto.p-3{scrollbar-gutter:stable}
+
+/* PHASE2R preview: invoice/quotation two-up on one A4 (A5 portrait halves, landscape sheet) */
+@media screen{.inv-dup{display:none}}
+@page invpair{size:A4 landscape;margin:0}
+@media print{
+.inv-pair{page:invpair;display:flex;width:296mm}
+.inv-pair .print-sheet{flex:0 0 148mm;width:148mm!important;height:210mm!important;min-height:0!important;overflow:hidden!important;break-inside:avoid!important;box-shadow:none!important;margin:0!important;page:auto!important}
+.inv-dup{display:block!important;position:relative}
+.inv-dup .print-sheet{border-left:1.6px dashed #64748b}
+.inv-dup::before{content:"\2702";position:absolute;top:14mm;left:-3.6mm;transform:rotate(90deg);font-size:13px;color:#64748b;background:#fff;padding:0 2mm}
+}
