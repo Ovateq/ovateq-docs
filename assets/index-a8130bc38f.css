@@ -65,3 +65,16 @@
 .inv-dup .print-sheet{border-left:1.6px dashed #64748b}
 .inv-dup::before{content:"\2702";position:absolute;top:14mm;left:-3.6mm;transform:rotate(90deg);font-size:13px;color:#64748b;background:#fff;padding:0 2mm}
 }
+
+/* PHASE2Q11-20261130: continuation pages of a multi-page A4 document no longer start
+   hard against the top edge. The named page supplies the top/bottom margin and the
+   sheet's own print padding moves into it, so page 1 keeps its exact look.
+   Scoped to .ovq-pageable (estimate/quotation/invoice A4 flow sheets) so A5 2-up
+   pairs, receipts, CVs, applications and statements are untouched. */
+@page ovdoc{size:A4 portrait;margin:14mm 0 10mm}
+@media print{
+.print-sheet.ovq-pageable{page:ovdoc}
+/* print min-height was 230mm incl. 14mm top + 10mm bottom padding = footer at 220mm
+   from the paper edge; 206mm + the page's own 14mm margin puts it in the same place. */
+.print-sheet.ovq-pageable>.sheet-body{padding-top:0!important;padding-bottom:0!important;min-height:206mm!important}
+}
