@@ -78,3 +78,14 @@
    from the paper edge; 206mm + the page's own 14mm margin puts it in the same place. */
 .print-sheet.ovq-pageable>.sheet-body{padding-top:0!important;padding-bottom:0!important;min-height:206mm!important}
 }
+
+/* PHASE2Q12-20261130: seasonal flair. Home-screen ornament + greeting + gentle
+   particles per season (Ghana + world calendar, Auto/Off/preview from More).
+   Pointer-events none so nothing becomes untappable; hidden in print and for
+   reduced-motion users; document sheets and editors never mount it. */
+.ovq-flair{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.ovq-flair span{position:absolute;top:-8vh;line-height:1;opacity:.85;animation:ovqFall linear infinite;will-change:transform}
+@keyframes ovqFall{0%{transform:translateY(0) rotate(0deg)}100%{transform:translateY(118vh) rotate(340deg)}}
+.ovq-orn{position:absolute;top:6px;right:10px;font-size:24px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+@media print{.ovq-flair,.ovq-orn{display:none!important}}
+@media (prefers-reduced-motion:reduce){.ovq-flair{display:none!important}}
